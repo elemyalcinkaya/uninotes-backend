@@ -69,6 +69,850 @@ namespace Uninotes_backend.Migrations
                     b.ToTable("ContactMessages");
                 });
 
+            modelBuilder.Entity("UniNotes_backend.Models.Course", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClassLevel")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CourseCode")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("CourseName")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsElective")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Semester")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CourseCode")
+                        .IsUnique();
+
+                    b.ToTable("Courses");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ClassLevel = 1,
+                            CourseCode = "COM1001",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ClassLevel = 1,
+                            CourseCode = "COM1013",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ClassLevel = 1,
+                            CourseCode = "PHY0101",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ClassLevel = 1,
+                            CourseCode = "PHY0151",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ClassLevel = 1,
+                            CourseCode = "MTH0141",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ClassLevel = 1,
+                            CourseCode = "TUR101",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ClassLevel = 1,
+                            CourseCode = "HIS101",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ClassLevel = 1,
+                            CourseCode = "OUL101",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ClassLevel = 1,
+                            CourseCode = "ENG101",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ClassLevel = 1,
+                            CourseCode = "GENELSOSSEC",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ClassLevel = 1,
+                            CourseCode = "COM1002",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 12,
+                            ClassLevel = 1,
+                            CourseCode = "PHY0102",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 13,
+                            ClassLevel = 1,
+                            CourseCode = "PHY0152",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 14,
+                            ClassLevel = 1,
+                            CourseCode = "MTH0142",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 15,
+                            ClassLevel = 1,
+                            CourseCode = "MTH0120",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 16,
+                            ClassLevel = 1,
+                            CourseCode = "TUR102",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 17,
+                            ClassLevel = 1,
+                            CourseCode = "HIS102",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 18,
+                            ClassLevel = 1,
+                            CourseCode = "OUL102",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 19,
+                            ClassLevel = 1,
+                            CourseCode = "ENG102",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 20,
+                            ClassLevel = 2,
+                            CourseCode = "COM2039",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 21,
+                            ClassLevel = 2,
+                            CourseCode = "COM2043",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 22,
+                            ClassLevel = 2,
+                            CourseCode = "COM2067",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 23,
+                            ClassLevel = 2,
+                            CourseCode = "COM2077",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 24,
+                            ClassLevel = 2,
+                            CourseCode = "ENG201",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 25,
+                            ClassLevel = 2,
+                            CourseCode = "COMTE02",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 26,
+                            ClassLevel = 2,
+                            CourseCode = "UNVSEC",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 27,
+                            ClassLevel = 2,
+                            CourseCode = "COM2501",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 28,
+                            ClassLevel = 2,
+                            CourseCode = "COM2537",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 29,
+                            ClassLevel = 2,
+                            CourseCode = "COM2553",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 30,
+                            ClassLevel = 2,
+                            CourseCode = "COM2044",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 31,
+                            ClassLevel = 2,
+                            CourseCode = "COM2058",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 32,
+                            ClassLevel = 2,
+                            CourseCode = "STA250",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 33,
+                            ClassLevel = 2,
+                            CourseCode = "MTH0210",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 34,
+                            ClassLevel = 2,
+                            CourseCode = "ENG202",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 35,
+                            ClassLevel = 2,
+                            CourseCode = "COM2502",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 36,
+                            ClassLevel = 2,
+                            CourseCode = "COM2534",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 37,
+                            ClassLevel = 2,
+                            CourseCode = "COM2536",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 38,
+                            ClassLevel = 2,
+                            CourseCode = "PEN218",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 39,
+                            ClassLevel = 3,
+                            CourseCode = "COM3025",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 40,
+                            ClassLevel = 3,
+                            CourseCode = "COM3035",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 41,
+                            ClassLevel = 3,
+                            CourseCode = "COM3067",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 42,
+                            ClassLevel = 3,
+                            CourseCode = "COM3071",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 43,
+                            ClassLevel = 3,
+                            CourseCode = "SCS301",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 44,
+                            ClassLevel = 3,
+                            CourseCode = "COMTE03",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 45,
+                            ClassLevel = 3,
+                            CourseCode = "COM3537",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 46,
+                            ClassLevel = 3,
+                            CourseCode = "COM3533",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 47,
+                            ClassLevel = 3,
+                            CourseCode = "COM3549",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 48,
+                            ClassLevel = 3,
+                            CourseCode = "COM3551",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 49,
+                            ClassLevel = 3,
+                            CourseCode = "COM3557",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 50,
+                            ClassLevel = 3,
+                            CourseCode = "EEE317",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 51,
+                            ClassLevel = 3,
+                            CourseCode = "ENE355",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 52,
+                            ClassLevel = 3,
+                            CourseCode = "COM3032",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 53,
+                            ClassLevel = 3,
+                            CourseCode = "COM3064",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 54,
+                            ClassLevel = 3,
+                            CourseCode = "COM3068",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 55,
+                            ClassLevel = 3,
+                            CourseCode = "COM3076",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 56,
+                            ClassLevel = 3,
+                            CourseCode = "COM3072",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 57,
+                            ClassLevel = 3,
+                            CourseCode = "PPL302",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 58,
+                            ClassLevel = 3,
+                            CourseCode = "COM3536",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 59,
+                            ClassLevel = 3,
+                            CourseCode = "COM3542",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 60,
+                            ClassLevel = 3,
+                            CourseCode = "COM3548",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 61,
+                            ClassLevel = 3,
+                            CourseCode = "COM3576",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 62,
+                            ClassLevel = 3,
+                            CourseCode = "COM3596",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 63,
+                            ClassLevel = 4,
+                            CourseCode = "COM4061",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 64,
+                            ClassLevel = 4,
+                            CourseCode = "COM4099",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 65,
+                            ClassLevel = 4,
+                            CourseCode = "COMTE04",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 66,
+                            ClassLevel = 4,
+                            CourseCode = "COM4501",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 67,
+                            ClassLevel = 4,
+                            CourseCode = "COM4503",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 68,
+                            ClassLevel = 4,
+                            CourseCode = "COM4505",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 69,
+                            ClassLevel = 4,
+                            CourseCode = "COM4507",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 70,
+                            ClassLevel = 4,
+                            CourseCode = "COM4509",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 71,
+                            ClassLevel = 4,
+                            CourseCode = "COM4511",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 72,
+                            ClassLevel = 4,
+                            CourseCode = "COM4513",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 1
+                        },
+                        new
+                        {
+                            Id = 73,
+                            ClassLevel = 4,
+                            CourseCode = "COM4521",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 74,
+                            ClassLevel = 4,
+                            CourseCode = "COM4523",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 75,
+                            ClassLevel = 4,
+                            CourseCode = "COM4525",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 76,
+                            ClassLevel = 4,
+                            CourseCode = "COM4527",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 77,
+                            ClassLevel = 4,
+                            CourseCode = "COM4529",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 78,
+                            ClassLevel = 4,
+                            CourseCode = "COM4531",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 79,
+                            ClassLevel = 4,
+                            CourseCode = "COM4533",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 80,
+                            ClassLevel = 4,
+                            CourseCode = "COM4535",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 81,
+                            ClassLevel = 4,
+                            CourseCode = "COM4537",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 82,
+                            ClassLevel = 4,
+                            CourseCode = "COM4062",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = false,
+                            Semester = 2
+                        },
+                        new
+                        {
+                            Id = 83,
+                            ClassLevel = 4,
+                            CourseCode = "COM4502",
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsElective = true,
+                            Semester = 2
+                        });
+                });
+
+            modelBuilder.Entity("UniNotes_backend.Models.Download", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("DownloadedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("FileId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("NoteId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FileId");
+
+                    b.HasIndex("NoteId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Downloads");
+                });
+
+            modelBuilder.Entity("UniNotes_backend.Models.Favorite", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("NoteId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NoteId");
+
+                    b.HasIndex("UserId", "NoteId")
+                        .IsUnique();
+
+                    b.ToTable("Favorites");
+                });
+
             modelBuilder.Entity("UniNotes_backend.Models.File", b =>
                 {
                     b.Property<int>("Id")
@@ -159,6 +1003,188 @@ namespace Uninotes_backend.Migrations
                     b.ToTable("Notes");
                 });
 
+            modelBuilder.Entity("UniNotes_backend.Models.NoteTag", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("NoteId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TagId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TagId");
+
+                    b.HasIndex("NoteId", "TagId")
+                        .IsUnique();
+
+                    b.ToTable("NoteTags");
+                });
+
+            modelBuilder.Entity("UniNotes_backend.Models.Report", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("NoteId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ReportReasonId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NoteId");
+
+                    b.HasIndex("ReportReasonId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Reports");
+                });
+
+            modelBuilder.Entity("UniNotes_backend.Models.ReportReason", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ReasonText")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ReportReasons");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ReasonText = "Inappropriate Content"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ReasonText = "Copyright Violation"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ReasonText = "Incorrect Information"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ReasonText = "Spam or Misleading"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            ReasonText = "Other"
+                        });
+                });
+
+            modelBuilder.Entity("UniNotes_backend.Models.Tag", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Tags");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Midterm Exam"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Final Exam"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Summary Notes"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Lecture Notes"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Lab Notes"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Assignment"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Project"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Name = "Quiz"
+                        });
+                });
+
             modelBuilder.Entity("UniNotes_backend.Models.User", b =>
                 {
                     b.Property<int>("Id")
@@ -199,6 +1225,52 @@ namespace Uninotes_backend.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("UniNotes_backend.Models.Download", b =>
+                {
+                    b.HasOne("UniNotes_backend.Models.File", "File")
+                        .WithMany()
+                        .HasForeignKey("FileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("UniNotes_backend.Models.Note", "Note")
+                        .WithMany()
+                        .HasForeignKey("NoteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("UniNotes_backend.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("File");
+
+                    b.Navigation("Note");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("UniNotes_backend.Models.Favorite", b =>
+                {
+                    b.HasOne("UniNotes_backend.Models.Note", "Note")
+                        .WithMany()
+                        .HasForeignKey("NoteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("UniNotes_backend.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Note");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("UniNotes_backend.Models.File", b =>
                 {
                     b.HasOne("UniNotes_backend.Models.Note", "Note")
@@ -228,9 +1300,65 @@ namespace Uninotes_backend.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("UniNotes_backend.Models.NoteTag", b =>
+                {
+                    b.HasOne("UniNotes_backend.Models.Note", "Note")
+                        .WithMany()
+                        .HasForeignKey("NoteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("UniNotes_backend.Models.Tag", "Tag")
+                        .WithMany("NoteTags")
+                        .HasForeignKey("TagId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Note");
+
+                    b.Navigation("Tag");
+                });
+
+            modelBuilder.Entity("UniNotes_backend.Models.Report", b =>
+                {
+                    b.HasOne("UniNotes_backend.Models.Note", "Note")
+                        .WithMany()
+                        .HasForeignKey("NoteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("UniNotes_backend.Models.ReportReason", "ReportReason")
+                        .WithMany("Reports")
+                        .HasForeignKey("ReportReasonId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("UniNotes_backend.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Note");
+
+                    b.Navigation("ReportReason");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("UniNotes_backend.Models.Note", b =>
                 {
                     b.Navigation("Files");
+                });
+
+            modelBuilder.Entity("UniNotes_backend.Models.ReportReason", b =>
+                {
+                    b.Navigation("Reports");
+                });
+
+            modelBuilder.Entity("UniNotes_backend.Models.Tag", b =>
+                {
+                    b.Navigation("NoteTags");
                 });
 
             modelBuilder.Entity("UniNotes_backend.Models.User", b =>

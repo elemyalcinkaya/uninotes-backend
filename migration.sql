@@ -1,0 +1,196 @@
+﻿IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+GO
+
+BEGIN TRANSACTION;
+CREATE TABLE [Users] (
+    [Id] int NOT NULL IDENTITY,
+    [Name] nvarchar(100) NOT NULL,
+    [Email] nvarchar(150) NOT NULL,
+    [Password] nvarchar(200) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NOT NULL,
+    [IsDeleted] bit NOT NULL,
+    CONSTRAINT [PK_Users] PRIMARY KEY ([Id])
+);
+
+CREATE TABLE [Notes] (
+    [Id] int NOT NULL IDENTITY,
+    [UserId] int NOT NULL,
+    [Title] nvarchar(200) NOT NULL,
+    [CourseCode] nvarchar(50) NULL,
+    [Summary] nvarchar(max) NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NOT NULL,
+    [IsDeleted] bit NOT NULL,
+    CONSTRAINT [PK_Notes] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_Notes_Users_UserId] FOREIGN KEY ([UserId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION
+);
+
+CREATE TABLE [Files] (
+    [Id] int NOT NULL IDENTITY,
+    [NoteId] int NULL,
+    [UserId] int NOT NULL,
+    [Title] nvarchar(200) NOT NULL,
+    [FileUrl] nvarchar(500) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NOT NULL,
+    [IsDeleted] bit NOT NULL,
+    CONSTRAINT [PK_Files] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_Files_Notes_NoteId] FOREIGN KEY ([NoteId]) REFERENCES [Notes] ([Id]) ON DELETE SET NULL,
+    CONSTRAINT [FK_Files_Users_UserId] FOREIGN KEY ([UserId]) REFERENCES [Users] ([Id]) ON DELETE NO ACTION
+);
+
+CREATE INDEX [IX_Files_NoteId] ON [Files] ([NoteId]);
+
+CREATE INDEX [IX_Files_UserId] ON [Files] ([UserId]);
+
+CREATE INDEX [IX_Notes_UserId] ON [Notes] ([UserId]);
+
+CREATE UNIQUE INDEX [IX_Users_Email] ON [Users] ([Email]);
+
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20251108153745_InitialCreate', N'9.0.10');
+
+ALTER TABLE [Notes] ADD [IsShared] bit NOT NULL DEFAULT CAST(0 AS bit);
+
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20251222165633_AddIsSharedToNote', N'9.0.10');
+
+ALTER TABLE [Notes] ADD [ClassLevel] int NOT NULL DEFAULT 0;
+
+ALTER TABLE [Notes] ADD [Semester] int NOT NULL DEFAULT 0;
+
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20251222173149_AddClassLevelAndSemesterToNotes', N'9.0.10');
+
+CREATE TABLE [ContactMessages] (
+    [Id] int NOT NULL IDENTITY,
+    [Name] nvarchar(100) NOT NULL,
+    [Email] nvarchar(150) NOT NULL,
+    [Subject] nvarchar(200) NOT NULL,
+    [Message] nvarchar(max) NOT NULL,
+    [IsRead] bit NOT NULL DEFAULT CAST(0 AS bit),
+    [CreatedAt] datetime2 NOT NULL DEFAULT (GETUTCDATE()),
+    [UpdatedAt] datetime2 NOT NULL DEFAULT (GETUTCDATE()),
+    CONSTRAINT [PK_ContactMessages] PRIMARY KEY ([Id])
+);
+
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20251227171948_AddContactMessagesTable', N'9.0.10');
+
+CREATE TABLE [Courses] (
+    [Id] int NOT NULL IDENTITY,
+    [CourseCode] nvarchar(50) NOT NULL,
+    [CourseName] nvarchar(200) NULL,
+    [ClassLevel] int NOT NULL,
+    [Semester] int NOT NULL,
+    [IsElective] bit NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    CONSTRAINT [PK_Courses] PRIMARY KEY ([Id])
+);
+
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'Id', N'ClassLevel', N'CourseCode', N'CourseName', N'CreatedAt', N'IsElective', N'Semester') AND [object_id] = OBJECT_ID(N'[Courses]'))
+    SET IDENTITY_INSERT [Courses] ON;
+INSERT INTO [Courses] ([Id], [ClassLevel], [CourseCode], [CourseName], [CreatedAt], [IsElective], [Semester])
+VALUES (1, 1, N'COM1001', NULL, '2026-01-01T18:19:03.5002941Z', CAST(0 AS bit), 1),
+(2, 1, N'COM1013', NULL, '2026-01-01T18:19:03.5003732Z', CAST(0 AS bit), 1),
+(3, 1, N'PHY0101', NULL, '2026-01-01T18:19:03.5003734Z', CAST(0 AS bit), 1),
+(4, 1, N'PHY0151', NULL, '2026-01-01T18:19:03.5003734Z', CAST(0 AS bit), 1),
+(5, 1, N'MTH0141', NULL, '2026-01-01T18:19:03.5003734Z', CAST(0 AS bit), 1),
+(6, 1, N'TUR101', NULL, '2026-01-01T18:19:03.5003737Z', CAST(0 AS bit), 1),
+(7, 1, N'HIS101', NULL, '2026-01-01T18:19:03.5003737Z', CAST(0 AS bit), 1),
+(8, 1, N'OUL101', NULL, '2026-01-01T18:19:03.5003738Z', CAST(0 AS bit), 1),
+(9, 1, N'ENG101', NULL, '2026-01-01T18:19:03.5003738Z', CAST(0 AS bit), 1),
+(10, 1, N'GENELSOSSEC', NULL, '2026-01-01T18:19:03.5003739Z', CAST(1 AS bit), 1),
+(11, 1, N'COM1002', NULL, '2026-01-01T18:19:03.5003743Z', CAST(0 AS bit), 2),
+(12, 1, N'PHY0102', NULL, '2026-01-01T18:19:03.5003744Z', CAST(0 AS bit), 2),
+(13, 1, N'PHY0152', NULL, '2026-01-01T18:19:03.5003744Z', CAST(0 AS bit), 2),
+(14, 1, N'MTH0142', NULL, '2026-01-01T18:19:03.5003744Z', CAST(0 AS bit), 2),
+(15, 1, N'MTH0120', NULL, '2026-01-01T18:19:03.5003745Z', CAST(0 AS bit), 2),
+(16, 1, N'TUR102', NULL, '2026-01-01T18:19:03.5003745Z', CAST(0 AS bit), 2),
+(17, 1, N'HIS102', NULL, '2026-01-01T18:19:03.5003745Z', CAST(0 AS bit), 2),
+(18, 1, N'OUL102', NULL, '2026-01-01T18:19:03.5003746Z', CAST(0 AS bit), 2),
+(19, 1, N'ENG102', NULL, '2026-01-01T18:19:03.5003747Z', CAST(0 AS bit), 2),
+(20, 2, N'COM2039', NULL, '2026-01-01T18:19:03.5003772Z', CAST(0 AS bit), 1),
+(21, 2, N'COM2043', NULL, '2026-01-01T18:19:03.5003774Z', CAST(0 AS bit), 1),
+(22, 2, N'COM2067', NULL, '2026-01-01T18:19:03.5003774Z', CAST(0 AS bit), 1),
+(23, 2, N'COM2077', NULL, '2026-01-01T18:19:03.5003774Z', CAST(0 AS bit), 1),
+(24, 2, N'ENG201', NULL, '2026-01-01T18:19:03.5003778Z', CAST(0 AS bit), 1),
+(25, 2, N'COMTE02', NULL, '2026-01-01T18:19:03.5003789Z', CAST(1 AS bit), 1),
+(26, 2, N'UNVSEC', NULL, '2026-01-01T18:19:03.5003792Z', CAST(1 AS bit), 1),
+(27, 2, N'COM2501', NULL, '2026-01-01T18:19:03.5003793Z', CAST(1 AS bit), 2),
+(28, 2, N'COM2537', NULL, '2026-01-01T18:19:03.5003794Z', CAST(1 AS bit), 2),
+(29, 2, N'COM2553', NULL, '2026-01-01T18:19:03.5003795Z', CAST(1 AS bit), 2),
+(30, 2, N'COM2044', NULL, '2026-01-01T18:19:03.5003796Z', CAST(0 AS bit), 2),
+(31, 2, N'COM2058', NULL, '2026-01-01T18:19:03.5003797Z', CAST(0 AS bit), 2),
+(32, 2, N'STA250', NULL, '2026-01-01T18:19:03.5003798Z', CAST(0 AS bit), 2),
+(33, 2, N'MTH0210', NULL, '2026-01-01T18:19:03.5003798Z', CAST(0 AS bit), 2),
+(34, 2, N'ENG202', NULL, '2026-01-01T18:19:03.5003800Z', CAST(0 AS bit), 2),
+(35, 2, N'COM2502', NULL, '2026-01-01T18:19:03.5003801Z', CAST(1 AS bit), 2),
+(36, 2, N'COM2534', NULL, '2026-01-01T18:19:03.5003802Z', CAST(1 AS bit), 2),
+(37, 2, N'COM2536', NULL, '2026-01-01T18:19:03.5003802Z', CAST(1 AS bit), 2),
+(38, 2, N'PEN218', NULL, '2026-01-01T18:19:03.5003802Z', CAST(1 AS bit), 2),
+(39, 3, N'COM3025', NULL, '2026-01-01T18:19:03.5003809Z', CAST(0 AS bit), 1),
+(40, 3, N'COM3035', NULL, '2026-01-01T18:19:03.5003810Z', CAST(0 AS bit), 1),
+(41, 3, N'COM3067', NULL, '2026-01-01T18:19:03.5003811Z', CAST(0 AS bit), 1),
+(42, 3, N'COM3071', NULL, '2026-01-01T18:19:03.5003811Z', CAST(0 AS bit), 1);
+INSERT INTO [Courses] ([Id], [ClassLevel], [CourseCode], [CourseName], [CreatedAt], [IsElective], [Semester])
+VALUES (43, 3, N'SCS301', NULL, '2026-01-01T18:19:03.5003811Z', CAST(0 AS bit), 1),
+(44, 3, N'COMTE03', NULL, '2026-01-01T18:19:03.5003812Z', CAST(1 AS bit), 1),
+(45, 3, N'COM3537', NULL, '2026-01-01T18:19:03.5003813Z', CAST(1 AS bit), 1),
+(46, 3, N'COM3533', NULL, '2026-01-01T18:19:03.5003814Z', CAST(1 AS bit), 1),
+(47, 3, N'COM3549', NULL, '2026-01-01T18:19:03.5003814Z', CAST(1 AS bit), 1),
+(48, 3, N'COM3551', NULL, '2026-01-01T18:19:03.5003815Z', CAST(1 AS bit), 1),
+(49, 3, N'COM3557', NULL, '2026-01-01T18:19:03.5003815Z', CAST(1 AS bit), 1),
+(50, 3, N'EEE317', NULL, '2026-01-01T18:19:03.5003816Z', CAST(1 AS bit), 1),
+(51, 3, N'ENE355', NULL, '2026-01-01T18:19:03.5003816Z', CAST(1 AS bit), 1),
+(52, 3, N'COM3032', NULL, '2026-01-01T18:19:03.5003819Z', CAST(0 AS bit), 2),
+(53, 3, N'COM3064', NULL, '2026-01-01T18:19:03.5003821Z', CAST(0 AS bit), 2),
+(54, 3, N'COM3068', NULL, '2026-01-01T18:19:03.5003821Z', CAST(0 AS bit), 2),
+(55, 3, N'COM3076', NULL, '2026-01-01T18:19:03.5003821Z', CAST(0 AS bit), 2),
+(56, 3, N'COM3072', NULL, '2026-01-01T18:19:03.5003822Z', CAST(0 AS bit), 2),
+(57, 3, N'PPL302', NULL, '2026-01-01T18:19:03.5003822Z', CAST(0 AS bit), 2),
+(58, 3, N'COM3536', NULL, '2026-01-01T18:19:03.5003823Z', CAST(1 AS bit), 2),
+(59, 3, N'COM3542', NULL, '2026-01-01T18:19:03.5003961Z', CAST(1 AS bit), 2),
+(60, 3, N'COM3548', NULL, '2026-01-01T18:19:03.5003962Z', CAST(1 AS bit), 2),
+(61, 3, N'COM3576', NULL, '2026-01-01T18:19:03.5003962Z', CAST(1 AS bit), 2),
+(62, 3, N'COM3596', NULL, '2026-01-01T18:19:03.5003962Z', CAST(1 AS bit), 2),
+(63, 4, N'COM4061', NULL, '2026-01-01T18:19:03.5003969Z', CAST(0 AS bit), 1),
+(64, 4, N'COM4099', NULL, '2026-01-01T18:19:03.5003970Z', CAST(0 AS bit), 1),
+(65, 4, N'COMTE04', NULL, '2026-01-01T18:19:03.5003970Z', CAST(1 AS bit), 1),
+(66, 4, N'COM4501', NULL, '2026-01-01T18:19:03.5004008Z', CAST(1 AS bit), 1),
+(67, 4, N'COM4503', NULL, '2026-01-01T18:19:03.5004009Z', CAST(1 AS bit), 1),
+(68, 4, N'COM4505', NULL, '2026-01-01T18:19:03.5004010Z', CAST(1 AS bit), 1),
+(69, 4, N'COM4507', NULL, '2026-01-01T18:19:03.5004010Z', CAST(1 AS bit), 1),
+(70, 4, N'COM4509', NULL, '2026-01-01T18:19:03.5004011Z', CAST(1 AS bit), 1),
+(71, 4, N'COM4511', NULL, '2026-01-01T18:19:03.5004011Z', CAST(1 AS bit), 1),
+(72, 4, N'COM4513', NULL, '2026-01-01T18:19:03.5004011Z', CAST(1 AS bit), 1),
+(73, 4, N'COM4521', NULL, '2026-01-01T18:19:03.5004015Z', CAST(1 AS bit), 2),
+(74, 4, N'COM4523', NULL, '2026-01-01T18:19:03.5004017Z', CAST(1 AS bit), 2),
+(75, 4, N'COM4525', NULL, '2026-01-01T18:19:03.5004018Z', CAST(1 AS bit), 2),
+(76, 4, N'COM4527', NULL, '2026-01-01T18:19:03.5004018Z', CAST(1 AS bit), 2),
+(77, 4, N'COM4529', NULL, '2026-01-01T18:19:03.5004018Z', CAST(1 AS bit), 2),
+(78, 4, N'COM4531', NULL, '2026-01-01T18:19:03.5004019Z', CAST(1 AS bit), 2),
+(79, 4, N'COM4533', NULL, '2026-01-01T18:19:03.5004019Z', CAST(1 AS bit), 2),
+(80, 4, N'COM4535', NULL, '2026-01-01T18:19:03.5004019Z', CAST(1 AS bit), 2),
+(81, 4, N'COM4537', NULL, '2026-01-01T18:19:03.5004020Z', CAST(1 AS bit), 2),
+(82, 4, N'COM4062', NULL, '2026-01-01T18:19:03.5004020Z', CAST(0 AS bit), 2),
+(83, 4, N'COM4502', NULL, '2026-01-01T18:19:03.5004025Z', CAST(1 AS bit), 2);
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'Id', N'ClassLevel', N'CourseCode', N'CourseName', N'CreatedAt', N'IsElective', N'Semester') AND [object_id] = OBJECT_ID(N'[Courses]'))
+    SET IDENTITY_INSERT [Courses] OFF;
+
+CREATE UNIQUE INDEX [IX_Courses_CourseCode] ON [Courses] ([CourseCode]);
+
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20260101181904_AddCoursesTable', N'9.0.10');
+
+COMMIT;
+GO
+
